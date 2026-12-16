@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1/Baron0224/makefun-sofa-fluff/rank.svg)](https://make.fun/bounty/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1)
 [![reward](https://make.fun/badge/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1/Baron0224/makefun-sofa-fluff/reward.svg)](https://make.fun/bounty/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1)
 
-A golden retriever sitting proudly amid exploded sofa cushion fluff, pretending nothing happened. The program verifies the prepared 1024x1024 entry.png and writes it to /output/entry.png.
+A golden retriever sitting proudly amid exploded sofa cushion fluff, pretending nothing happened. The program verifies the prepared 1024x1024 entry.png (PNG signature, dimensions, 1 MiB cap) and writes it to /output/entry.png.
 
 ## Run it
 
