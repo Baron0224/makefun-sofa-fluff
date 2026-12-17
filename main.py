@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sofa Fluff Denial: Pairwise Image Judge (v1).
+"""Sofa Fluff Denial: Pairwise Image Judge (v2).
 
 Gate: program writes /output/entry.png, a
 whole PNG, 1024x1024, at most 1 MiB
@@ -23,25 +23,28 @@ Judge criteria, in order:
 5. Visual craft: appealing colour, light,
    shape and finish supporting the scene.
 
-Design: one centred stage. A rust-orange sofa
-fills the frame; its centre cushion has burst,
-the two halves splaying open with jagged torn
-seams, white fluff erupting across the seat,
-the arms and the rug. The retriever sits dead
-centre ON the wreckage, chin up, chest out,
-eyes wide with smug innocence straight at the
-viewer, one front paw draped casually over
-the torn cushion edge, a tuft of fluff perched
-on its head and one on its nose that it
-refuses to acknowledge. The denial is the
-contrast: maximum destruction, minimum
-concern. No text: pose and fluff carry the
-joke (criteria 2 and 4). Warm room dressing
-(lamp, plants, paw-print mug) keeps the scene
-family-friendly and gives the fluff trail
-somewhere to travel (4), while bold ink
-outlines and a limited warm palette keep
-every shape readable at a glance (5).
+Design v2 (r1 feedback: 711/6286, the lone-dog
+denial read as generic): add a witness and a
+blame shift. The retriever sits large and dead
+centre on the burst rust sofa, chin up, side-eye
+smirk, one paw raised pointing accusingly at a
+small tabby cat on the sofa arm. The cat, the
+unimpressed witness, stares deadpan at the
+viewer and points one paw straight back at the
+dog. The mutual pointing is the punchline
+(criteria 2 and 4): each animal swears the
+other did it. The evidence convicts the dog
+anyway: a full fluff beard and moustache, a
+tuft on its head, a wisp of fluff escaping its
+mouth corner, and one front paw planted in the
+burst cushion. Both cushions are torn open,
+white stuffing erupting across the seat and
+rug and floating through the air. No text:
+pose, pointing and fluff carry the joke. Warm
+room dressing (lamp, plants, framed picture)
+keeps the scene family-friendly, while bold
+shapes and a limited warm palette keep every
+element readable at a glance (5).
 
 The prepared 1024x1024 entry.png ships in
 this repository; this program verifies it
