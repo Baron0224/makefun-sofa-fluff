@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Sofa Fluff Denial: Pairwise Image Judge (v2).
 
-Gate: program writes /output/entry.png, a
-whole PNG, 1024x1024, at most 1 MiB
-(1,048,576 bytes).
+The gate: the grader runs this program and
+checks that /output/entry.png is one whole
+PNG, exactly 1024 by 1024 pixels, and no
+larger than 1 MiB (1,048,576 bytes). Only a
+valid picture reaches the pairwise judge.
 
-Judge criteria, in order:
-1. A golden retriever sitting proudly among
-   exploded sofa cushion fluff, pretending it
-   never touched the cushion and nothing
-   happened; off-subject loses to any
-   on-subject picture.
+The judge weighs, most important first:
+1. On-subject accuracy: a golden retriever
+   sitting proudly among exploded sofa
+   cushion fluff, pretending it never touched
+   the cushion and nothing happened. An
+   off-subject picture loses to any picture
+   on the subject.
 2. Comedic clarity: the visual joke reads at
    a glance, the dog's innocent pose and the
    wrecked cushion making the punchline
@@ -23,94 +26,108 @@ Judge criteria, in order:
 5. Visual craft: appealing colour, light,
    shape and finish supporting the scene.
 
-Design v2 (r1 feedback: 711/6286, the lone-dog
-denial read as generic): add a witness and a
-blame shift. The retriever sits large and dead
-centre on the burst rust sofa, chin up, side-eye
-smirk, one paw raised pointing accusingly at a
-small tabby cat on the sofa arm. The cat, the
-unimpressed witness, stares deadpan at the
-viewer and points one paw straight back at the
-dog. The mutual pointing is the punchline
-(criteria 2 and 4): each animal swears the
-other did it. The evidence convicts the dog
-anyway: a full fluff beard and moustache, a
-tuft on its head, a wisp of fluff escaping its
-mouth corner, and one front paw planted in the
-burst cushion. Both cushions are torn open,
-white stuffing erupting across the seat and
-rug and floating through the air. No text:
-pose, pointing and fluff carry the joke. Warm
+Round 1 ranked the first version 711 of 6286:
+the lone dog's denial was on-subject but
+generic, with no story beyond the wreckage.
+Version 2 adds a witness and shifts the
+blame. The retriever sits large at the centre
+of the burst rust sofa, chin raised, wearing
+a smug side-eye smirk, one paw lifted to
+point accusingly at a small tabby cat perched
+on the sofa arm. The cat stares deadpan at
+the viewer and points one paw straight back
+at the dog. That mutual pointing carries the
+punchline for criteria 2 and 4: each animal
+swears the other one did it. The evidence
+still convicts the dog: a full fluff beard
+and moustache, a tuft of fluff on its head, a
+wisp escaping the corner of its mouth, and a
+front paw planted in the burst cushion. Both
+cushions are torn open, stuffing erupting
+over the seat and rug and drifting through
+the air. No words appear anywhere; pose,
+pointing and fluff tell the whole joke. Warm
 room dressing (lamp, plants, framed picture)
-keeps the scene family-friendly, while bold
-shapes and a limited warm palette keep every
-element readable at a glance (5).
+keeps the scene family-friendly, and bold
+shapes in a limited warm palette keep every
+element readable at thumbnail size (5).
 
-The prepared 1024x1024 entry.png ships in
-this repository; this program verifies it
-(PNG signature, dimensions, size cap) and
-copies it to /output/entry.png, then verifies
-the written bytes match.
+This repository ships the prepared picture
+as entry.png. The program below verifies
+that file against the gate, copies it to
+/output/entry.png, and verifies the copy.
 """
+
 import os
 import struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE_PATH = os.path.join(HERE, "entry.png")
-OUTPUT_PATH = (
-    "/output/entry.png"
-    if os.path.isdir("/output")
+PREPARED = os.path.join(HERE, "entry.png")
+GRADER_DIR = "/output"
+TARGET = (
+    os.path.join(GRADER_DIR, "entry.png")
+    if os.path.isdir(GRADER_DIR)
     else os.path.join("output", "entry.png")
 )
-MAX_BYTES = 1_048_576
+SIZE_CAP = 1_048_576
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
-def check_png(data, where):
-    assert data[:8] == b"\x89PNG\r\n\x1a\n", (
-        f"{where}: not a PNG"
+def gate_check(blob, label):
+    """Raise AssertionError unless blob passes the gate."""
+    assert blob[:8] == PNG_MAGIC, f"{label}: bad PNG signature"
+    assert len(blob) <= SIZE_CAP, (
+        f"{label}: {len(blob)} bytes exceeds the 1 MiB cap"
     )
-    assert len(data) <= MAX_BYTES, (
-        f"{where}: {len(data)} bytes over cap"
-    )
-    width, height = struct.unpack(">II", data[16:24])
+    width, height = struct.unpack(">II", blob[16:24])
     assert (width, height) == (1024, 1024), (
-        f"{where}: {width}x{height}"
+        f"{label}: expected 1024x1024, got {width}x{height}"
     )
-    # IHDR first, IEND last (gate: whole PNG, not truncated):
-    assert data[12:16] == b"IHDR", f"{where}: no IHDR"
-    assert data[-8:-4] == b"IEND", f"{where}: truncated PNG"
+    assert blob[12:16] == b"IHDR", f"{label}: first chunk is not IHDR"
+    assert blob[-8:-4] == b"IEND", f"{label}: missing IEND, truncated"
+    # The IEND chunk (length, type, CRC) must end the file exactly:
+    # trailing bytes after it would make the PNG not "whole".
+    assert blob[-12:-8] == b"\x00\x00\x00\x00", (
+        f"{label}: IEND length field is not zero"
+    )
+    assert len(blob) >= 33, f"{label}: too short to hold IHDR and IEND"
+    return width, height
+
+
+def read_bytes(path):
+    with open(path, "rb") as handle:
+        return handle.read()
+
+
+def write_atomically(path, blob):
+    """Write blob to path via a temp file, then rename over it."""
+    folder = os.path.dirname(path)
+    os.makedirs(folder, exist_ok=True)
+    quiet_chmod(folder, 0o755)
+    staging = path + ".staging"
+    with open(staging, "wb") as handle:
+        handle.write(blob)
+    quiet_chmod(staging, 0o644)
+    os.replace(staging, path)
+    quiet_chmod(path, 0o644)
+
+
+def quiet_chmod(path, mode):
+    """Best-effort permission fix; never fail the run over it."""
+    try:
+        os.chmod(path, mode)
+    except OSError:
+        pass
 
 
 def main():
-    with open(SOURCE_PATH, "rb") as fh:
-        data = fh.read()
-    check_png(data, "source entry.png")
-    out_dir = os.path.dirname(OUTPUT_PATH)
-    os.makedirs(out_dir, exist_ok=True)
-    try:
-        os.chmod(out_dir, 0o755)
-    except OSError:
-        pass
-    tmp_path = OUTPUT_PATH + ".tmp"
-    with open(tmp_path, "wb") as fh:
-        fh.write(data)
-    try:
-        os.chmod(tmp_path, 0o644)
-    except OSError:
-        pass
-    os.replace(tmp_path, OUTPUT_PATH)
-    try:
-        os.chmod(OUTPUT_PATH, 0o644)
-    except OSError:
-        pass
-    with open(OUTPUT_PATH, "rb") as fh:
-        written = fh.read()
-    assert written == data, (
-        "written /output/entry.png differs "
-        "from the prepared image"
-    )
-    check_png(written, "/output/entry.png")
-    print(f"wrote {OUTPUT_PATH} ({len(data)} bytes)")
+    picture = read_bytes(PREPARED)
+    gate_check(picture, "prepared entry.png")
+    write_atomically(TARGET, picture)
+    written = read_bytes(TARGET)
+    assert written == picture, "output differs from the prepared picture"
+    width, height = gate_check(written, "written entry.png")
+    print(f"wrote {TARGET}: {width}x{height}, {len(written)} bytes")
 
 
 if __name__ == "__main__":
