@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1/Baron0224/makefun-sofa-fluff/rank.svg)](https://make.fun/bounty/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1)
 [![reward](https://make.fun/badge/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1/Baron0224/makefun-sofa-fluff/reward.svg)](https://make.fun/bounty/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1)
 
-Sofa Fluff Denial, v2: a golden retriever sits proudly on a burst sofa amid exploded cushion fluff, chin up and smirking, one paw pointing accusingly at the cat on the armrest — while the cat, the unimpressed witness, points straight back. The fluff beard, the tuft on the dog's head and the wisp escaping its mouth give the denial away.
+Sofa Fluff Denial, v3: a golden retriever sits proudly upright inside a burst sofa cushion amid exploded fluff, chin raised and eyes serenely closed, one paw pressed over its heart in a solemn oath of innocence — while the fluff beard and moustache, the tuft worn like a wig, the wisp escaping its mouth, the other paw planted in the cushion and a trail of fluffy paw prints give the denial away. The tabby cat on the armrest is only a silent, deadpan witness.
 
 The entry program verifies the prepared picture (whole PNG, exactly 1024x1024, at most 1 MiB) and writes it to `/output/entry.png`, then re-reads the written file and checks it matches byte for byte.
 

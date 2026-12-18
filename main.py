@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sofa Fluff Denial: Pairwise Image Judge (v2).
+"""Sofa Fluff Denial: Pairwise Image Judge (v3).
 
 The gate: the grader runs this program and
 checks that /output/entry.png is one whole
@@ -26,31 +26,50 @@ The judge weighs, most important first:
 5. Visual craft: appealing colour, light,
    shape and finish supporting the scene.
 
-Round 1 ranked the first version 711 of 6286:
-the lone dog's denial was on-subject but
-generic, with no story beyond the wreckage.
-Version 2 adds a witness and shifts the
-blame. The retriever sits large at the centre
-of the burst rust sofa, chin raised, wearing
-a smug side-eye smirk, one paw lifted to
-point accusingly at a small tabby cat perched
-on the sofa arm. The cat stares deadpan at
-the viewer and points one paw straight back
-at the dog. That mutual pointing carries the
-punchline for criteria 2 and 4: each animal
-swears the other one did it. The evidence
-still convicts the dog: a full fluff beard
-and moustache, a tuft of fluff on its head, a
-wisp escaping the corner of its mouth, and a
-front paw planted in the burst cushion. Both
-cushions are torn open, stuffing erupting
-over the seat and rug and drifting through
-the air. No words appear anywhere; pose,
-pointing and fluff tell the whole joke. Warm
-room dressing (lamp, plants, framed picture)
-keeps the scene family-friendly, and bold
-shapes in a limited warm palette keep every
-element readable at thumbnail size (5).
+Debrief behind this version. Round 1 ranked
+the lone-dog first version 711 of 6286:
+on-subject but generic. Version 2 added a
+witness and mutual blame-pointing between
+dog and cat, and climbed to 401 of 7008 in
+round 2. The board around it was instructive:
+just above sat a "paw-over-heart oath" entry
+and a "What? Me?!" innocence entry, while
+just below sat yet another cat-blame entry.
+The oath and the wounded-innocence pose read
+better than pointing, and cat-blame is a
+crowded lane. Version 3 therefore replaces
+the pointing with a solemn oath. The
+retriever sits large at the centre, upright
+inside the burst cushion, chin raised, eyes
+serenely closed in saintly wounded
+innocence, one front paw pressed flat over
+its heart as if swearing "not me" (criteria
+1 and 2: proud denial, readable at a
+glance). The evidence still convicts it, now
+in layers: a full fluff beard and moustache,
+a tuft of fluff worn like a wig, a wisp of
+fluff escaping the corner of its mouth, the
+other front paw planted deep in the burst
+cushion, and a trail of fluffy paw prints
+leading from the torn cushion down across
+the rug to the dog (criterion 4: the prints
+narrate the crime the oath denies). The
+tabby cat stays as a silent witness only:
+upright on the sofa arm, paws together,
+staring deadpan at the viewer, pointing at
+no one, so the joke rests on the dog's oath
+against its own evidence rather than on a
+blame contest (criterion 3: the serene
+closed-eye face against the cat's flat
+stare). Both cushions are torn open,
+stuffing erupting over seat and rug and
+drifting through the air. No words appear
+anywhere; pose, oath and fluff tell the
+whole joke. Warm room dressing (lamp,
+plants, framed picture, window) keeps the
+scene family-friendly, and bold shapes in a
+limited warm palette keep every element
+readable at thumbnail size (criterion 5).
 
 This repository ships the prepared picture
 as entry.png. The program below verifies
