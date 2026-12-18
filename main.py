@@ -79,6 +79,7 @@ that file against the gate, copies it to
 
 import os
 import struct
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PREPARED = os.path.join(HERE, "entry.png")
@@ -110,6 +111,30 @@ def gate_check(blob, label):
         f"{label}: IEND length field is not zero"
     )
     assert len(blob) >= 33, f"{label}: too short to hold IHDR and IEND"
+    # Second pass (revision): walk every chunk instead of trusting
+    # the tail checks alone. Each chunk's CRC must verify, IHDR
+    # must be first and unique, and IEND must end the file with
+    # nothing after it — that is what "one whole PNG" means.
+    pos = 8
+    seen_ihdr = 0
+    seen_iend = False
+    while pos + 12 <= len(blob):
+        (length,) = struct.unpack(">I", blob[pos:pos + 4])
+        kind = blob[pos + 4:pos + 8]
+        end = pos + 12 + length
+        assert end <= len(blob), f"{label}: chunk {kind!r} overruns file"
+        (crc_stored,) = struct.unpack(">I", blob[pos + 8 + length:end])
+        crc_actual = zlib.crc32(blob[pos + 4:pos + 8 + length]) & 0xFFFFFFFF
+        assert crc_stored == crc_actual, f"{label}: bad CRC in {kind!r}"
+        if kind == b"IHDR":
+            seen_ihdr += 1
+            assert pos == 8, f"{label}: IHDR is not the first chunk"
+        if kind == b"IEND":
+            seen_iend = True
+            assert end == len(blob), f"{label}: bytes after IEND"
+        pos = end
+    assert seen_ihdr == 1, f"{label}: expected one IHDR, saw {seen_ihdr}"
+    assert seen_iend, f"{label}: chunk walk never reached IEND"
     return width, height
 
 
